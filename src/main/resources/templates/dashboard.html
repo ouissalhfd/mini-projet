@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('dashboard')}"></nav>
+
+<main class="container">
+
+    <h1 class="page-title">
+        <span>&#10024;</span>
+        <span>Bienvenue a Melodie School</span>
+        <span>&#10024;</span>
+    </h1>
+    <p class="page-subtitle">Le tableau de bord magique de notre ecole &#127925;&#127911;&#127928;</p>
+
+    <!-- ==================== KPI Cards ==================== -->
+    <section class="kpi-grid">
+        <div class="kpi-card pink">
+            <div class="kpi-icon">&#128197;</div>
+            <div class="kpi-value" th:text="${totalCours}">0</div>
+            <div class="kpi-label">Cours / semaine</div>
+        </div>
+
+        <div class="kpi-card sky">
+            <div class="kpi-icon">&#127911;</div>
+            <div class="kpi-value" th:text="${totalProfs}">0</div>
+            <div class="kpi-label">Professeurs</div>
+        </div>
+
+        <div class="kpi-card mint">
+            <div class="kpi-icon">&#127928;</div>
+            <div class="kpi-value" th:text="${totalInstruments}">0</div>
+            <div class="kpi-label">Instruments</div>
+        </div>
+
+        <div class="kpi-card peach">
+            <div class="kpi-icon">&#9989;</div>
+            <div class="kpi-value" th:text="${instrumentsDispos}">0</div>
+            <div class="kpi-label">Instruments dispos</div>
+        </div>
+    </section>
+
+    <!-- ==================== Stats detaillees ==================== -->
+    <section class="stats-grid">
+
+        <!-- Cours par jour -->
+        <div class="stat-card">
+            <h3>&#128467;&#65039; Cours par jour de la semaine</h3>
+            <div th:if="${#maps.isEmpty(coursParJour)}" class="empty">
+                <span class="big-emoji">&#127925;</span>
+                <p>Aucun cours planifie pour le moment.</p>
+            </div>
+            <div th:unless="${#maps.isEmpty(coursParJour)}">
+                <div th:each="entry : ${coursParJour}" class="bar-row">
+                    <div class="bar-label" th:text="${entry.key}">Lundi</div>
+                    <div class="bar-track">
+                        <div class="bar-fill"
+                             th:style="'width:' + ${totalCours > 0 ? (entry.value * 100 / totalCours) : 0} + '%'"
+                             th:text="${entry.value}">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popularite des instruments par famille -->
+        <div class="stat-card">
+            <h3>&#127881; Popularite par famille d'instruments</h3>
+            <div th:if="${#maps.isEmpty(popularite)}" class="empty">
+                <span class="big-emoji">&#127928;</span>
+                <p>Aucun instrument enregistre.</p>
+            </div>
+            <div th:unless="${#maps.isEmpty(popularite)}">
+                <div th:each="entry : ${popularite}" class="bar-row">
+                    <div class="bar-label" th:text="${entry.key}">Cordes</div>
+                    <div class="bar-track">
+                        <div class="bar-fill alt"
+                             th:style="'width:' + ${totalInstruments > 0 ? (entry.value * 100 / totalInstruments) : 0} + '%'"
+                             th:text="${entry.value}">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ==================== Raccourcis ==================== -->
+    <section class="stat-card" style="text-align:center;">
+        <h3>&#9889; Actions rapides</h3>
+        <div class="actions" style="justify-content:center; margin-top:1rem;">
+            <a th:href="@{/cours/new}" class="btn btn-primary">&#10133; Nouveau cours</a>
+            <a th:href="@{/profs/new}" class="btn btn-info">&#10133; Nouveau prof</a>
+            <a th:href="@{/instruments/new}" class="btn btn-success">&#10133; Nouvel instrument</a>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

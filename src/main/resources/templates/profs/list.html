@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Professeurs')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('profs')}"></nav>
+
+<main class="container">
+
+    <div th:replace="~{fragments/layout :: alert}"></div>
+
+    <h1 class="page-title">&#127911; Professeurs</h1>
+    <p class="page-subtitle">Notre belle equipe pedagogique &#127881;</p>
+
+    <div class="toolbar">
+        <div></div>
+        <a th:href="@{/profs/new}" class="btn btn-primary">&#10133; Ajouter un prof</a>
+    </div>
+
+    <div class="table-card">
+        <div th:if="${#lists.isEmpty(profs)}" class="empty">
+            <span class="big-emoji">&#127911;</span>
+            <p>Aucun professeur enregistre.</p>
+            <a th:href="@{/profs/new}" class="btn btn-primary" style="margin-top:1rem;">Ajouter le premier !</a>
+        </div>
+
+        <table th:unless="${#lists.isEmpty(profs)}">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nom</th>
+                    <th>Specialite</th>
+                    <th>Nb. de cours</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${profs}">
+                    <td th:text="${p.id}">1</td>
+                    <td><strong th:text="${p.nom}">Mme Amrani</strong></td>
+                    <td>
+                        <span class="badge info" th:text="${p.specialite}">Piano</span>
+                    </td>
+                    <td>
+                        <span class="badge warning" th:text="${#lists.size(p.cours)} + ' cours'">0 cours</span>
+                    </td>
+                    <td>
+                        <div class="actions">
+                            <a th:href="@{/profs/edit/{id}(id=${p.id})}" class="btn btn-warning btn-sm">&#9999;&#65039; Edit</a>
+                            <a th:href="@{/profs/delete/{id}(id=${p.id})}" class="btn btn-danger btn-sm"
+                               onclick="return confirm('Supprimer ce professeur ? (Tous ses cours seront aussi supprimes)');">&#128465;&#65039; Suppr</a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

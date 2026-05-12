@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' - Ecole de Musique'">Ecole de Musique</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B5%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<nav th:fragment="navbar(active)" class="navbar">
+    <div class="navbar-content">
+        <a th:href="@{/}" class="brand">
+            <span class="emoji">&#127925;</span>
+            <span>Melodie School</span>
+        </a>
+        <ul class="nav-links">
+            <li><a th:href="@{/}" th:classappend="${active == 'dashboard'} ? 'active'">&#127968; Dashboard</a></li>
+            <li><a th:href="@{/cours}" th:classappend="${active == 'cours'} ? 'active'">&#128197; Cours</a></li>
+            <li><a th:href="@{/profs}" th:classappend="${active == 'profs'} ? 'active'">&#127911; Profs</a></li>
+            <li><a th:href="@{/instruments}" th:classappend="${active == 'instruments'} ? 'active'">&#127928; Instruments</a></li>
+        </ul>
+    </div>
+</nav>
+
+<footer th:fragment="footer" class="footer">
+    <div>
+        &#9839; Ecole de Musique &middot; Projet JakartaEE - Cycle ingenieur &middot; <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">2026</span>
+    </div>
+    <div class="signature">Made with love &amp; melodies &#127925;</div>
+</footer>
+
+<div th:fragment="alert" th:if="${success}" class="alert alert-success">
+    <span>&#10024;</span>
+    <span th:text="${success}">Operation reussie !</span>
+</div>
+
+</body>
+</html>

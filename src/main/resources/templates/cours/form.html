@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cours')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('cours')}"></nav>
+
+<main class="container">
+
+    <h1 class="page-title">
+        <span th:if="${cours.id == null}">&#10133; Planifier un cours</span>
+        <span th:unless="${cours.id == null}">&#9999;&#65039; Modifier le cours</span>
+    </h1>
+    <p class="page-subtitle">Definissez le jour, l'heure, le niveau et le professeur &#127925;</p>
+
+    <div class="form-card">
+        <form th:action="@{/cours/save}" th:object="${cours}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label for="jour">&#128467;&#65039; Jour</label>
+                <select id="jour" th:field="*{jour}" class="form-control">
+                    <option value="">-- Selectionner un jour --</option>
+                    <option th:each="j : ${jours}" th:value="${j}" th:text="${j}"></option>
+                </select>
+                <div class="error-message" th:if="${#fields.hasErrors('jour')}" th:errors="*{jour}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="heureDebut">&#128340; Heure de debut</label>
+                <input type="time" id="heureDebut" th:field="*{heureDebut}" class="form-control">
+                <div class="error-message" th:if="${#fields.hasErrors('heureDebut')}" th:errors="*{heureDebut}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="dureeMin">&#9201;&#65039; Duree (en minutes)</label>
+                <input type="number" id="dureeMin" th:field="*{dureeMin}" class="form-control"
+                       min="15" step="15" placeholder="ex: 60">
+                <div class="error-message" th:if="${#fields.hasErrors('dureeMin')}" th:errors="*{dureeMin}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="niveau">&#127942; Niveau</label>
+                <select id="niveau" th:field="*{niveau}" class="form-control">
+                    <option value="">-- Selectionner un niveau --</option>
+                    <option th:each="n : ${niveaux}" th:value="${n}" th:text="${n}"></option>
+                </select>
+                <div class="error-message" th:if="${#fields.hasErrors('niveau')}" th:errors="*{niveau}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="prof">&#127911; Professeur</label>
+                <select id="prof" name="prof" class="form-control">
+                    <option value="">-- Aucun --</option>
+                    <option th:each="p : ${profs}" th:value="${p.id}"
+                            th:text="${p.nom} + ' (' + ${p.specialite} + ')'"
+                            th:selected="${cours.prof != null and cours.prof.id == p.id}"></option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">&#128190; Enregistrer</button>
+                <a th:href="@{/cours}" class="btn">&#11013;&#65039; Annuler</a>
+            </div>
+        </form>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

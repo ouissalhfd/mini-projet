@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cours')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('cours')}"></nav>
+
+<main class="container">
+
+    <div th:replace="~{fragments/layout :: alert}"></div>
+
+    <h1 class="page-title">&#128197; Planning des Cours</h1>
+    <p class="page-subtitle">Tous les cours de la semaine en un coup d'oeil &#9728;&#65039;</p>
+
+    <div class="toolbar">
+        <div></div>
+        <a th:href="@{/cours/new}" class="btn btn-primary">&#10133; Planifier un cours</a>
+    </div>
+
+    <!-- Filtres -->
+    <div class="filter-card">
+        <form th:action="@{/cours}" method="get" class="filter-form">
+            <div class="filter-group">
+                <label for="niveau">&#127942; Niveau</label>
+                <select id="niveau" name="niveau" class="form-control">
+                    <option value="">-- Tous --</option>
+                    <option th:each="n : ${niveaux}" th:value="${n}" th:text="${n}"
+                            th:selected="${n == niveauSelectionne}"></option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="jour">&#128467;&#65039; Jour</label>
+                <select id="jour" name="jour" class="form-control">
+                    <option value="">-- Tous --</option>
+                    <option th:each="j : ${jours}" th:value="${j}" th:text="${j}"
+                            th:selected="${j == jourSelectionne}"></option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-info">&#128269; Filtrer</button>
+            <a th:href="@{/cours}" class="btn">&#10227; Reset</a>
+        </form>
+    </div>
+
+    <!-- Liste -->
+    <div class="table-card">
+        <div th:if="${#lists.isEmpty(coursList)}" class="empty">
+            <span class="big-emoji">&#128197;</span>
+            <p>Aucun cours trouve. Essayez d'autres filtres ou planifiez le premier !</p>
+        </div>
+
+        <table th:unless="${#lists.isEmpty(coursList)}">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Jour</th>
+                    <th>Heure</th>
+                    <th>Duree</th>
+                    <th>Niveau</th>
+                    <th>Professeur</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="c : ${coursList}">
+                    <td th:text="${c.id}">1</td>
+                    <td>
+                        <span class="badge lavender" th:text="${c.jour}">Lundi</span>
+                    </td>
+                    <td>
+                        <strong th:text="${#temporals.format(c.heureDebut, 'HH:mm')}">09:00</strong>
+                    </td>
+                    <td th:text="${c.dureeMin} + ' min'">60 min</td>
+                    <td>
+                        <span class="badge info" th:text="${c.niveau}">Debutant</span>
+                    </td>
+                    <td>
+                        <span th:if="${c.prof != null}" th:text="${c.prof.nom}">Mme Amrani</span>
+                        <span th:unless="${c.prof != null}" class="badge danger">Non assigne</span>
+                    </td>
+                    <td>
+                        <div class="actions">
+                            <a th:href="@{/cours/edit/{id}(id=${c.id})}" class="btn btn-warning btn-sm">&#9999;&#65039; Edit</a>
+                            <a th:href="@{/cours/delete/{id}(id=${c.id})}" class="btn btn-danger btn-sm"
+                               onclick="return confirm('Supprimer ce cours ?');">&#128465;&#65039; Suppr</a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

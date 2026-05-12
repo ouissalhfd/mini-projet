@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Instruments')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('instruments')}"></nav>
+
+<main class="container">
+
+    <div th:replace="~{fragments/layout :: alert}"></div>
+
+    <h1 class="page-title">&#127928; Instruments</h1>
+    <p class="page-subtitle">Le grenier magique de notre ecole &#127922;</p>
+
+    <div class="toolbar">
+        <div></div>
+        <a th:href="@{/instruments/new}" class="btn btn-primary">&#10133; Ajouter un instrument</a>
+    </div>
+
+    <!-- Filtres -->
+    <div class="filter-card">
+        <form th:action="@{/instruments}" method="get" class="filter-form">
+            <div class="filter-group">
+                <label for="famille">&#127919; Famille</label>
+                <select id="famille" name="famille" class="form-control">
+                    <option value="">-- Toutes --</option>
+                    <option th:each="f : ${familles}" th:value="${f}" th:text="${f}"
+                            th:selected="${f == familleSelectionnee}"></option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="disponibilite">&#9989; Disponibilite</label>
+                <select id="disponibilite" name="disponibilite" class="form-control">
+                    <option value="">-- Toutes --</option>
+                    <option value="true" th:selected="${disponibiliteSelectionnee == true}">Disponibles</option>
+                    <option value="false" th:selected="${disponibiliteSelectionnee == false}">Indisponibles</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-info">&#128269; Filtrer</button>
+            <a th:href="@{/instruments}" class="btn">&#10227; Reset</a>
+        </form>
+    </div>
+
+    <!-- Liste -->
+    <div class="table-card">
+        <div th:if="${#lists.isEmpty(instruments)}" class="empty">
+            <span class="big-emoji">&#127922;</span>
+            <p>Aucun instrument trouve. Essayez d'ajuster les filtres !</p>
+        </div>
+
+        <table th:unless="${#lists.isEmpty(instruments)}">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nom</th>
+                    <th>Famille</th>
+                    <th>Disponibilite</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="i : ${instruments}">
+                    <td th:text="${i.id}">1</td>
+                    <td>
+                        <strong th:text="${i.nom}">Violon</strong>
+                    </td>
+                    <td>
+                        <span class="badge lavender" th:text="${i.famille}">Cordes</span>
+                    </td>
+                    <td>
+                        <span th:if="${i.disponibilite}" class="badge success">&#10003; Disponible</span>
+                        <span th:unless="${i.disponibilite}" class="badge danger">&#10007; Indisponible</span>
+                    </td>
+                    <td>
+                        <div class="actions">
+                            <a th:href="@{/instruments/edit/{id}(id=${i.id})}" class="btn btn-warning btn-sm">&#9999;&#65039; Edit</a>
+                            <a th:href="@{/instruments/delete/{id}(id=${i.id})}" class="btn btn-danger btn-sm"
+                               onclick="return confirm('Supprimer cet instrument ?');">&#128465;&#65039; Suppr</a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
