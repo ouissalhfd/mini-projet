@@ -86,4 +86,4 @@ Au premier démarrage, `DataLoader` insère :
 ## 👩‍🎓 Auteur
 
 Projet réalisé dans le cadre du module **Développement JakartaEE**
-Cycle ingénieur - ENSA El Jadida.
+Haffad Ouissal - Zarouil Ghita
